@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Host login · Bareli’s Bar{% endblock %}{% block content %}
+<section class="single-panel"><form class="panel" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><div class="panel-kicker">BEHIND THE BAR</div><h2>Host sign in</h2><label>Host code<input name="host_code" type="password" autocomplete="off" required autofocus></label><button class="button primary full">Open dashboard <span>→</span></button></form></section>
+{% endblock %}

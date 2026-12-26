@@ -1,0 +1,47 @@
+[
+  {
+    "id": "raz-daiquiri",
+    "name": "Raz’s Daiquiri",
+    "ingredients": "White rum · Aged dark rum · Fresh passionfruit pulp and juice · Squeezed lemon · Honey (maple in vegan version)",
+    "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip",
+    "style": "Sweet & Sour",
+    "emoji": "🍹",
+    "vegan_option": true
+  },
+  {
+    "id": "pornstar-martini",
+    "name": "Pornstar Martini",
+    "ingredients": "Vodka · Fresh Passionfruit · Passoã · Pineapple juice · Vanilla paste · Squeezed lemon",
+    "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish.",
+    "style": "Sweet",
+    "emoji": "🍸",
+    "vegan_option": false
+  },
+  {
+    "id": "hugo-spritz",
+    "name": "Hugo Spritz",
+    "ingredients": "Prosecco  · Elderflower liquer · Sparkling water · Fresh mint · Lemon slices",
+    "description": "Floral, bubbly, dominant by garden-fresh—delicate elderflower, and refreshingly light.",
+    "style": "Herby & Sparkling",
+    "emoji": "🌿",
+    "vegan_option": false
+  },
+  {
+    "id": "berry-party",
+    "name": "Berry Party",
+    "ingredients": "Acai-Blueberry Vodka · Gin · Dry vermouth · Fresh raspberry syrup · Cranberry juice · Squeezed lemon · Honey (maple in vegan version)",
+    "description": "A vibrant, ruby-red pour bursting with wild berries, botanical gin, and tart cranberry, tied together with a zesty lemon finish.",
+    "style": "Sweet",
+    "emoji": "🍒",
+    "vegan_option": true
+  },
+  {
+    "id": "clover-club",
+    "name": "Clover Club",
+    "ingredients": "Gin · Dry vermouth · Fresh raspberry syrup · Squeezed lemon · Egg white",
+    "description": "A timeless 1890s classic—crisp botanical gin and dry vermouth balanced by tart lemon, fresh raspberry, and a thick, velvety foam.",
+    "style": "Strong & Velvety",
+    "emoji": "☘️",
+    "vegan_option": true
+  }
+]

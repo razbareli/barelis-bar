@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Welcome · Bareli’s Bar{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block content %}
+<section class="landing-hero">
+  <div class="landing-photo" aria-hidden="true"></div>
+  <div class="landing-content">
+    <a class="landing-brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='barelis-bar-logo.png') }}" alt=""><span>BARELI'S <i>BAR</i></span></a>
+    <div class="landing-copy">
+      <p class="landing-kicker">A PLACE TO PAUSE · A REASON TO GATHER</p>
+      <h1>Welcome to<br><em>Bareli’s Bar.</em></h1>
+      <p class="landing-subtitle">Good company, a cozy corner, and something lovely waiting at the bar.</p>
+    </div>
+    <div class="slide-area">
+      <section class="entrance-card">
+        <p class="entrance-title">Guests Entrance</p>
+        <div class="slide-track" data-destination="{{ url_for('login') }}">
+          <button class="slide-handle" type="button" aria-label="Slide to guest login"><span>→</span></button>
+          <span class="slide-label">SLIDE TO ENTER</span>
+        </div>
+      </section>
+      <section class="entrance-card">
+        <p class="entrance-title">Bartender Entrance</p>
+        <div class="slide-track" data-destination="{{ url_for('host_login') }}">
+          <button class="slide-handle" type="button" aria-label="Slide to host login"><span>→</span></button>
+          <span class="slide-label">SLIDE TO ENTER</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    document.querySelectorAll('.slide-track').forEach((track) => {
+      const handle = track.querySelector('.slide-handle');
+      if (!handle) return;
+      let dragging = false;
+      let startX = 0;
+      let offset = 0;
+      const maxOffset = () => track.clientWidth - handle.offsetWidth - 8;
+      const reset = () => {
+        dragging = false;
+        offset = 0;
+        handle.style.transform = '';
+        track.classList.remove('slide-complete');
+      };
+      const enter = () => {
+        track.classList.add('slide-complete');
+        window.setTimeout(() => {
+          reset();
+          window.location.href = track.dataset.destination;
+        }, 220);
+      };
+      window.addEventListener('pageshow', reset);
+      window.addEventListener('pagehide', reset);
+      handle.addEventListener('click', enter);
+      handle.addEventListener('pointerdown', (event) => {
+        dragging = true;
+        startX = event.clientX - offset;
+        handle.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      handle.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        offset = Math.max(0, Math.min(maxOffset(), event.clientX - startX));
+        handle.style.transform = `translateX(${offset}px)`;
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (offset >= maxOffset() * 0.82) enter();
+        else reset();
+      };
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', endDrag);
+      handle.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          offset = Math.min(maxOffset(), offset + 32);
+          handle.style.transform = `translateX(${offset}px)`;
+          if (offset >= maxOffset() * 0.82) enter();
+        }
+      });
+    });
+  })();
+</script>
+{% endblock %}

@@ -43,5 +43,41 @@
     "style": "Strong & Velvety",
     "emoji": "☘️",
     "vegan_option": true
+  },
+  {
+    "id": "coca-cola",
+    "name": "Coca Cola",
+    "ingredients": "Coca Cola · Ice · Lemon Slices",
+    "description": "Nothing beats a glass of sizzling ice cold coke with lemon",
+    "style": "Alcohol Free",
+    "emoji": "🥤",
+    "vegan_option": false
+  },
+  {
+    "id": "ice-tea",
+    "name": "Iced Tea",
+    "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",
+    "description": "Refreshing classic iced tea for the drivers, pregnants and sober folks",
+    "style": "Alcohol Free",
+    "emoji": "🏷️",
+    "vegan_option": false
+  },
+  {
+  "id": "margarita",
+  "name": "Margarita",
+  "ingredients": "Tequila · Fresh Lime Juice · Triple Sec · Agave Syrup · Salt Rim",
+  "description": "Zesty and crisp classic cocktail with the perfect balance of citrus and agave",
+  "style": "Sour & Salty",
+  "emoji": "🌵",
+  "vegan_option": false
+  },
+  {
+  "id": "aperol-citrus-cooler",
+  "name": "Aperol Citrus Cooler",
+  "ingredients": "Gin · Aperol · Fresh Orange Juice · Fresh Lemon Juice · Club Soda · Rosemary",
+  "description": "Bright, juicy, and gently bittersweet highball lifted by fresh citrus and aromatic rosemary",
+  "style": "Citrus & Bittersweet",
+  "emoji": "🍊",
+  "vegan_option": false
   }
 ]

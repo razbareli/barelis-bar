@@ -37,7 +37,7 @@ def load_menu():
         if drink_id in seen_ids:
             raise RuntimeError(f"Duplicate drink id '{drink_id}' in {MENU_FILE.name}.")
         seen_ids.add(drink_id)
-        menu.append(tuple(drink[key].strip() for key in MENU_FIELDS) + (int(drink["vegan_option"]),))
+        menu.append(tuple(drink[key].strip() for key in MENU_FIELDS) + (int(drink["vegan_option"]), index - 1))
     return menu
 
 
@@ -73,7 +73,8 @@ def init_db():
         CREATE TABLE IF NOT EXISTS cocktails (
             id TEXT PRIMARY KEY, name TEXT NOT NULL, ingredients TEXT NOT NULL,
             description TEXT NOT NULL, style TEXT NOT NULL, emoji TEXT NOT NULL,
-            available INTEGER NOT NULL DEFAULT 1, vegan_option INTEGER NOT NULL DEFAULT 0
+            available INTEGER NOT NULL DEFAULT 1, vegan_option INTEGER NOT NULL DEFAULT 0,
+            position INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS orders (
             id INTEGER PRIMARY KEY AUTOINCREMENT, guest TEXT NOT NULL,
@@ -99,6 +100,8 @@ def init_db():
     cocktail_columns = {row[1] for row in db.execute("PRAGMA table_info(cocktails)")}
     if "vegan_option" not in cocktail_columns:
         db.execute("ALTER TABLE cocktails ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
+    if "position" not in cocktail_columns:
+        db.execute("ALTER TABLE cocktails ADD COLUMN position INTEGER NOT NULL DEFAULT 0")
     item_columns = {row[1] for row in db.execute("PRAGMA table_info(order_items)")}
     if "vegan_option" not in item_columns:
         db.execute("ALTER TABLE order_items ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
@@ -120,10 +123,10 @@ def init_db():
     else:
         db.execute("DELETE FROM cocktails")
     db.executemany("""
-        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option) VALUES(?,?,?,?,?,?,?)
+        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position) VALUES(?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name, ingredients=excluded.ingredients,
           description=excluded.description, style=excluded.style, emoji=excluded.emoji,
-          vegan_option=excluded.vegan_option
+          vegan_option=excluded.vegan_option, position=excluded.position
     """, menu)
     db.commit()
 
@@ -202,12 +205,15 @@ def login():
 def menu():
     db = get_db()
     event = active_event(db)
-    cocktails = db.execute("SELECT * FROM cocktails WHERE available=1 ORDER BY name").fetchall()
+    cocktails = db.execute("SELECT * FROM cocktails WHERE available=1 ORDER BY position").fetchall()
     round_row = db.execute("SELECT * FROM rounds WHERE status='Open' AND event_id=? ORDER BY id DESC LIMIT 1", (event["id"],)).fetchone()
     existing_order = None
+    existing_order_items = []
     if round_row:
         existing_order = db.execute("SELECT * FROM orders WHERE round_id=? AND lower(guest)=lower(?) ORDER BY id LIMIT 1", (round_row["id"], session["guest"])).fetchone()
-    return render_template("menu.html", cocktails=cocktails, round=round_row, existing_order=existing_order, event=event)
+        if existing_order:
+            existing_order_items = db.execute("SELECT * FROM order_items WHERE order_id=? ORDER BY id", (existing_order["id"],)).fetchall()
+    return render_template("menu.html", cocktails=cocktails, round=round_row, existing_order=existing_order, existing_order_items=existing_order_items, event=event)
 
 
 @app.post("/order")
@@ -258,7 +264,7 @@ def edit_order(order_id):
         flash("This order can only be changed while its status is New.", "error")
         return redirect(url_for("order_confirmation", order_id=order_id))
     current_item = db.execute("SELECT * FROM order_items WHERE order_id=? ORDER BY id LIMIT 1", (order_id,)).fetchone()
-    cocktails = db.execute("SELECT * FROM cocktails WHERE available=1 ORDER BY name").fetchall()
+    cocktails = db.execute("SELECT * FROM cocktails WHERE available=1 ORDER BY position").fetchall()
     if request.method == "POST":
         cocktail = db.execute("SELECT * FROM cocktails WHERE id=? AND available=1", (request.form.get("cocktail_id", ""),)).fetchone()
         if not cocktail:
@@ -317,7 +323,7 @@ def dashboard():
     orders = [dict(row) for row in db.execute("SELECT * FROM orders WHERE event_id=? ORDER BY id DESC LIMIT 100", (event["id"],)).fetchall()]
     for order in orders:
         order["items"] = db.execute("SELECT * FROM order_items WHERE order_id=?", (order["id"],)).fetchall()
-    cocktails = db.execute("SELECT * FROM cocktails ORDER BY name").fetchall()
+    cocktails = db.execute("SELECT * FROM cocktails ORDER BY position").fetchall()
     rounds = db.execute("SELECT * FROM rounds WHERE event_id=? ORDER BY id DESC LIMIT 20", (event["id"],)).fetchall()
     current_round = db.execute("SELECT * FROM rounds WHERE status='Open' AND event_id=? ORDER BY id DESC LIMIT 1", (event["id"],)).fetchone()
     events = db.execute("SELECT * FROM events ORDER BY id DESC LIMIT 30").fetchall()

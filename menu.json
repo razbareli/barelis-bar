@@ -54,6 +54,15 @@
     "vegan_option": false
   },
   {
+  "id": "velvet-espresso",
+  "name": "Velvet Espresso",
+  "ingredients": "Vodka · Fresh Espresso · Heavy Cream · Simple Syrup · Vanilla · Sea Salt",
+  "description": "A silky, indulgent espresso cocktail with rich coffee, velvety cream, and a delicate vanilla sweetness (Not vegan, with no vegan option).",
+  "style": "Sweet & Creamy",
+  "emoji": "☕",
+  "vegan_option": false
+  },
+  {
     "id": "ice-tea",
     "name": "Iced Tea",
     "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",

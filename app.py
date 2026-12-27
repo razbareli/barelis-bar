@@ -16,7 +16,7 @@ app.secret_key = "a89944d0fda639df22ba83332279a7cf5545d1aa658139d3bf27e3aff923af
 app.config["PARTY_CODE"] = "guest"
 app.config["HOST_CODE"] = "host"
 
-MENU_FIELDS = ("id", "name", "ingredients", "description", "style", "emoji")
+MENU_FIELDS = ("id", "name", "ingredients", "description", "style", "emoji", "glassware", "glassware_image")
 
 
 def load_menu():
@@ -37,7 +37,11 @@ def load_menu():
         if drink_id in seen_ids:
             raise RuntimeError(f"Duplicate drink id '{drink_id}' in {MENU_FILE.name}.")
         seen_ids.add(drink_id)
-        menu.append(tuple(drink[key].strip() for key in MENU_FIELDS) + (int(drink["vegan_option"]), index - 1))
+        menu.append(
+            tuple(drink[key].strip() for key in MENU_FIELDS[:6])
+            + (int(drink["vegan_option"]), index - 1)
+            + tuple(drink[key].strip() for key in MENU_FIELDS[6:])
+        )
     return menu
 
 
@@ -85,7 +89,8 @@ def init_db():
             id TEXT PRIMARY KEY, name TEXT NOT NULL, ingredients TEXT NOT NULL,
             description TEXT NOT NULL, style TEXT NOT NULL, emoji TEXT NOT NULL,
             available INTEGER NOT NULL DEFAULT 1, vegan_option INTEGER NOT NULL DEFAULT 0,
-            position INTEGER NOT NULL DEFAULT 0
+            position INTEGER NOT NULL DEFAULT 0, glassware TEXT NOT NULL DEFAULT '',
+            glassware_image TEXT NOT NULL DEFAULT ''
         );
         CREATE TABLE IF NOT EXISTS orders (
             id INTEGER PRIMARY KEY AUTOINCREMENT, guest TEXT NOT NULL,
@@ -113,6 +118,10 @@ def init_db():
         db.execute("ALTER TABLE cocktails ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
     if "position" not in cocktail_columns:
         db.execute("ALTER TABLE cocktails ADD COLUMN position INTEGER NOT NULL DEFAULT 0")
+    if "glassware" not in cocktail_columns:
+        db.execute("ALTER TABLE cocktails ADD COLUMN glassware TEXT NOT NULL DEFAULT ''")
+    if "glassware_image" not in cocktail_columns:
+        db.execute("ALTER TABLE cocktails ADD COLUMN glassware_image TEXT NOT NULL DEFAULT ''")
     item_columns = {row[1] for row in db.execute("PRAGMA table_info(order_items)")}
     if "vegan_option" not in item_columns:
         db.execute("ALTER TABLE order_items ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
@@ -134,10 +143,11 @@ def init_db():
     else:
         db.execute("DELETE FROM cocktails")
     db.executemany("""
-        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position) VALUES(?,?,?,?,?,?,?,?)
+        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position,glassware,glassware_image) VALUES(?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name, ingredients=excluded.ingredients,
           description=excluded.description, style=excluded.style, emoji=excluded.emoji,
-          vegan_option=excluded.vegan_option, position=excluded.position
+          vegan_option=excluded.vegan_option, position=excluded.position,
+          glassware=excluded.glassware, glassware_image=excluded.glassware_image
     """, menu)
     db.commit()
 
@@ -352,6 +362,8 @@ def host_recipes():
         recipes.append({
             "id": drink[0],
             "name": drink[1],
+            "glassware": drink[8],
+            "glassware_image": drink[9],
             "ingredients": recipe.get("ingredients", []),
             "preparation": recipe.get("preparation", []),
         })

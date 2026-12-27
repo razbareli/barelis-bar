@@ -6,6 +6,8 @@
     "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip",
     "style": "Sweet & Sour",
     "emoji": "🍹",
+    "glassware": "Coupe",
+    "glassware_image": "coup.png",
     "vegan_option": true
   },
   {
@@ -15,6 +17,8 @@
     "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish.",
     "style": "Sweet",
     "emoji": "🍸",
+    "glassware": "Martini",
+    "glassware_image": "martini.png",
     "vegan_option": false
   },
   {
@@ -24,6 +28,8 @@
     "description": "Floral, bubbly, dominant by garden-fresh—delicate elderflower, and refreshingly light.",
     "style": "Herby & Sparkling",
     "emoji": "🌿",
+    "glassware": "Stemless wine glass",
+    "glassware_image": "stemless_wine.png",
     "vegan_option": false
   },
   {
@@ -33,6 +39,8 @@
     "description": "A vibrant, ruby-red pour bursting with wild berries, botanical gin, and tart cranberry, tied together with a zesty lemon finish.",
     "style": "Sweet",
     "emoji": "🍒",
+    "glassware": "Whiskey glass",
+    "glassware_image": "rocks.png",
     "vegan_option": true
   },
   {
@@ -42,6 +50,8 @@
     "description": "A timeless 1890s classic—crisp botanical gin and dry vermouth balanced by tart lemon, fresh raspberry, and a thick, velvety foam.",
     "style": "Strong & Velvety",
     "emoji": "☘️",
+    "glassware": "Coupe",
+    "glassware_image": "coup.png",
     "vegan_option": true
   },
   {
@@ -51,6 +61,8 @@
     "description": "Nothing beats a glass of sizzling ice cold coke with lemon",
     "style": "Alcohol Free",
     "emoji": "🥤",
+    "glassware": "Highball",
+    "glassware_image": "highball.png",
     "vegan_option": false
   },
   {
@@ -60,6 +72,8 @@
   "description": "A silky, indulgent espresso cocktail with rich coffee, velvety cream, and a delicate vanilla sweetness (Not vegan, with no vegan option).",
   "style": "Sweet & Creamy",
   "emoji": "☕",
+  "glassware": "Coupe",
+  "glassware_image": "coup.png",
   "vegan_option": false
   },
   {
@@ -69,6 +83,8 @@
     "description": "Refreshing classic iced tea for the drivers, pregnants and sober folks",
     "style": "Alcohol Free",
     "emoji": "🏷️",
+    "glassware": "Highball",
+    "glassware_image": "highball.png",
     "vegan_option": false
   },
   {
@@ -78,6 +94,8 @@
   "description": "Zesty and crisp classic cocktail with the perfect balance of citrus and agave",
   "style": "Sour & Salty",
   "emoji": "🌵",
+  "glassware": "Whiskey glass",
+  "glassware_image": "rocks.png",
   "vegan_option": false
   },
   {
@@ -85,8 +103,10 @@
   "name": "Orange Party",
   "ingredients": "Gin · Aperol · Fresh Orange Juice · Fresh Lemon Juice · Club Soda · Rosemary",
   "description": "Bright, juicy, and gently bittersweet highball lifted by fresh citrus and aromatic rosemary",
-  "style": "Citrus & Bittersweet",
+  "style": "Bittersweet",
   "emoji": "🍊",
+  "glassware": "Highball",
+  "glassware_image": "highball.png",
   "vegan_option": false
   }
 ]

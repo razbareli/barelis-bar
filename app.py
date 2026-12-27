@@ -41,6 +41,17 @@ def load_menu():
     return menu
 
 
+def load_recipes():
+    recipes_file = BASE_DIR / "recipes.json"
+    try:
+        data = json.loads(recipes_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Could not read {recipes_file.name}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise RuntimeError(f"{recipes_file.name} must contain a JSON object keyed by drink id.")
+    return data
+
+
 def get_db():
     if "db" not in g:
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -328,6 +339,23 @@ def dashboard():
     current_round = db.execute("SELECT * FROM rounds WHERE status='Open' AND event_id=? ORDER BY id DESC LIMIT 1", (event["id"],)).fetchone()
     events = db.execute("SELECT * FROM events ORDER BY id DESC LIMIT 30").fetchall()
     return render_template("dashboard.html", orders=orders, cocktails=cocktails, rounds=rounds, current_round=current_round, event=event, events=events)
+
+
+@app.get("/host/recipes")
+@host_required
+def host_recipes():
+    menu = load_menu()
+    recipe_data = load_recipes()
+    recipes = []
+    for drink in menu:
+        recipe = recipe_data.get(drink[0], {})
+        recipes.append({
+            "id": drink[0],
+            "name": drink[1],
+            "ingredients": recipe.get("ingredients", []),
+            "preparation": recipe.get("preparation", []),
+        })
+    return render_template("recipes.html", recipes=recipes)
 
 
 @app.post("/host/events/create")

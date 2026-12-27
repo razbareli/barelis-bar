@@ -1,0 +1,150 @@
+{
+  "raz-daiquiri": {
+    "ingredients": [
+      "1P White Rum",
+      "1P Dark Rum",
+      "1P Passionfruit Juice",
+      "0.5P Passionfruit Pulp",
+      "0.5P Lemon Juice",
+      "0.5P Honey Syrup"
+    ],
+    "preparation": [
+      "Shake all ingredients with ice",
+      "Double strain into a chilled coupe glass",
+      "Garnish with half a passionfruit"
+    ]
+  },
+  "pornstar-martini": {
+    "ingredients": [
+      "50ml Vodka",
+      "10ml Passoã",
+      "50ml Passionfruit Purée",
+      "50ml Pineapple Juice",
+      "30ml Vanilla Syrup",
+      "20ml Fresh Lemon Juice"
+    ],
+    "preparation": [
+      "Shake all ingredients with ice",
+      "Double strain into a chilled coupe glass",
+      "Garnish with half a passionfruit"
+    ]
+  },
+  "hugo-spritz": {
+    "ingredients": [
+      "60ml Prosecco",
+      "30ml Soda Water",
+      "20ml Elderflower Syrup",
+      "Fresh Mint Leaves",
+      "Lime Slices",
+      "Ice"
+    ],
+    "preparation": [
+      "Fill a large wine glass with ice",
+      "Add mint leaves and lime slices",
+      "Pour in elderflower syrup and Prosecco",
+      "Top with soda water and stir gently"
+    ]
+  },
+  "berry-party": {
+    "ingredients": [
+      "25ml Gin",
+      "25ml Van Gogh Açai",
+      "15ml Honey Syrup",
+      "25ml Fresh Lemon Juice",
+      "25ml Dry Vermouth",
+      "100ml Cranberry Juice"
+    ],
+    "preparation": [
+      "Shake all ingredients with ice",
+      "Strain into an ice-filled highball glass",
+      "Garnish with fresh berries or lemon"
+    ]
+  },
+  "clover-club": {
+    "ingredients": [
+      "1.5P Gin",
+      "0.5P Fresh Lemon Juice",
+      "0.5P Dry Vermouth",
+      "0.5P Raspberry Syrup",
+      "Egg White",
+      "Optional: 1P Raspberry or Mixed-Berry Juice"
+    ],
+    "preparation": [
+      "Dry Shake all ingredients first, then shake again with ice",
+      "Double strain into a chilled coupe glass",
+      "Garnish with fresh raspberries"
+    ]
+  },
+  "coca-cola": {
+    "ingredients": [
+      "Cola",
+      "Mint Leaves",
+      "Lime Slices",
+      "Ice"
+    ],
+    "preparation": [
+      "Highball Glass"
+    ]
+  },
+  "velvet-espresso": {
+    "ingredients": [
+      "40ml Vodka",
+      "30ml Fresh Espresso",
+      "35ml Whipping Cream (38%)",
+      "20ml Vanilla Syrup",
+      "A Pinch of Salt",
+      "Cocoa Powder"
+    ],
+    "preparation": [
+      "Shake vodka, espresso, vanilla syrup and salt with ice",
+      "Strain into a chilled coupe glass",
+      "Gently float the cream on top",
+      "Dust with cocoa powder"
+    ]
+  },
+  "ice-tea": {
+    "ingredients": [
+      "Earl Grey Tea",
+      "Simple Syrup",
+      "Lemon Slices",
+      "Mint Leaves",
+      "Ice"
+    ],
+    "preparation": [
+      "Highball Glass With Ice"
+    ]
+  },
+  "margarita": {
+    "ingredients": [
+      "50ml Tequila Blanco",
+      "25ml Triple Sec",
+      "25ml Fresh Lime Juice",
+      "10ml Agave Syrup",
+      "Salt for Rim",
+      "Ice"
+    ],
+    "preparation": [
+      "Run a lime wedge around half the rim of a coupe glass",
+      "Dip the rim in salt",
+      "Shake tequila, triple sec, lime juice and agave syrup with ice",
+      "Double strain into the prepared glass"
+    ]
+  },
+  "orange-party": {
+    "ingredients": [
+      "1P Fresh Lemon Juice",
+      "2P Gin",
+      "2P Aperol",
+      "4P Orange Juice",
+      "Fresh Rosemary",
+      "Orange Peel",
+      "Ice"
+    ],
+    "preparation": [
+      "Fill a glass with ice",
+      "Add lemon juice, gin, Aperol and orange juice",
+      "Stir with a rosemary sprig to release its aroma",
+      "Garnish with orange peel and rosemary"
+    ]
+  }
+}

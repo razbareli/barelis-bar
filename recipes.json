@@ -146,5 +146,24 @@
       "Stir with a rosemary sprig to release its aroma",
       "Garnish with orange peel and rosemary"
     ]
+  },
+  "eastside": {
+    "ingredients": [
+      "2P Gin",
+      "1P Fresh Lime Juice",
+      "0.75P Simple Syrup",
+      "Fresh Cucumber (5 slices)",
+      "Fresh Mint (6 leaves)",
+      "1.5P Club Soda",
+      "Ice"
+    ],
+    "preparation": [
+      "Gently muddle cucumber and mint in a shaker",
+      "Add gin, lime juice, simple syrup and ice",
+      "Shake for 10 seconds",
+      "Double strain into an ice-filled highball glass",
+      "Top with club soda and stir gently",
+      "Garnish with a cucumber ribbon and fresh mint sprig"
+    ]
   }
 }

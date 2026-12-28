@@ -88,6 +88,17 @@
   "vegan_option": false
   },
   {
+  "id": "eastside",
+  "name": "Eastside",
+  "ingredients": "Gin · Fresh Lime Juice · Simple Syrup · Fresh Cucumber · Mint Leaves · Club Soda",
+  "description": "Another classic. Crisp and refreshing gin highball with fresh cucumber, fragrant mint, zesty lime, and a sparkling finish.",
+  "style": "Herby & Sparkling",
+  "image": "cucumber.png",
+  "glassware": "Highball",
+  "glassware_image": "highball.png",
+  "vegan_option": false
+  },
+  {
     "id": "ice-tea",
     "name": "Iced Tea",
     "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",

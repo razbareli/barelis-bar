@@ -5,7 +5,7 @@
     "ingredients": "White rum · Aged dark rum · Fresh passionfruit pulp and juice · Squeezed lemon · Honey (maple in vegan version)",
     "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip",
     "style": "Sweet & Sour",
-    "emoji": "🍹",
+    "image": "passionfruit.png",
     "glassware": "Coupe",
     "glassware_image": "coup.png",
     "vegan_option": true
@@ -16,7 +16,7 @@
     "ingredients": "Vodka · Fresh Passionfruit · Passoã · Pineapple juice · Vanilla paste · Squeezed lemon",
     "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish.",
     "style": "Sweet",
-    "emoji": "🍸",
+    "image": "vanilla.png",
     "glassware": "Martini",
     "glassware_image": "martini.png",
     "vegan_option": false
@@ -27,7 +27,7 @@
     "ingredients": "Prosecco  · Elderflower liquer · Sparkling water · Fresh mint · Lemon slices",
     "description": "Floral, bubbly, dominant by garden-fresh—delicate elderflower, and refreshingly light.",
     "style": "Herby & Sparkling",
-    "emoji": "🌿",
+    "image": "herbs.png",
     "glassware": "Stemless wine glass",
     "glassware_image": "stemless_wine.png",
     "vegan_option": false
@@ -38,7 +38,7 @@
     "ingredients": "Acai-Blueberry Vodka · Gin · Dry vermouth · Fresh raspberry syrup · Cranberry juice · Squeezed lemon · Honey (maple in vegan version)",
     "description": "A vibrant, ruby-red pour bursting with wild berries, botanical gin, and tart cranberry, tied together with a zesty lemon finish.",
     "style": "Sweet",
-    "emoji": "🍒",
+    "image": "blueberries.png",
     "glassware": "Whiskey glass",
     "glassware_image": "rocks.png",
     "vegan_option": true
@@ -49,21 +49,10 @@
     "ingredients": "Gin · Dry vermouth · Fresh raspberry syrup · Squeezed lemon · Egg white",
     "description": "A timeless 1890s classic—crisp botanical gin and dry vermouth balanced by tart lemon, fresh raspberry, and a thick, velvety foam.",
     "style": "Strong & Velvety",
-    "emoji": "☘️",
+    "image": "raspberries.png",
     "glassware": "Coupe",
     "glassware_image": "coup.png",
     "vegan_option": true
-  },
-  {
-    "id": "coca-cola",
-    "name": "Coca Cola",
-    "ingredients": "Coca Cola · Ice · Lemon Slices",
-    "description": "Nothing beats a glass of sizzling ice cold coke with lemon",
-    "style": "Alcohol Free",
-    "emoji": "🥤",
-    "glassware": "Highball",
-    "glassware_image": "highball.png",
-    "vegan_option": false
   },
   {
   "id": "velvet-espresso",
@@ -71,21 +60,10 @@
   "ingredients": "Vodka · Fresh Espresso · Heavy Cream · Simple Syrup · Vanilla · Sea Salt",
   "description": "A silky, indulgent espresso cocktail with rich coffee, velvety cream, and a delicate vanilla sweetness (Not vegan, with no vegan option).",
   "style": "Sweet & Creamy",
-  "emoji": "☕",
+    "image": "coffee_beans.png",
   "glassware": "Coupe",
   "glassware_image": "coup.png",
   "vegan_option": false
-  },
-  {
-    "id": "ice-tea",
-    "name": "Iced Tea",
-    "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",
-    "description": "Refreshing classic iced tea for the drivers, pregnants and sober folks",
-    "style": "Alcohol Free",
-    "emoji": "🏷️",
-    "glassware": "Highball",
-    "glassware_image": "highball.png",
-    "vegan_option": false
   },
   {
   "id": "margarita",
@@ -93,7 +71,7 @@
   "ingredients": "Tequila · Fresh Lime Juice · Triple Sec · Agave Syrup · Salt Rim",
   "description": "Zesty and crisp classic cocktail with the perfect balance of citrus and agave",
   "style": "Sour & Salty",
-  "emoji": "🌵",
+    "image": "agave.png",
   "glassware": "Whiskey glass",
   "glassware_image": "rocks.png",
   "vegan_option": false
@@ -104,9 +82,31 @@
   "ingredients": "Gin · Aperol · Fresh Orange Juice · Fresh Lemon Juice · Club Soda · Rosemary",
   "description": "Bright, juicy, and gently bittersweet highball lifted by fresh citrus and aromatic rosemary",
   "style": "Bittersweet",
-  "emoji": "🍊",
+  "image": "orange.png",
   "glassware": "Highball",
   "glassware_image": "highball.png",
   "vegan_option": false
+  },
+  {
+    "id": "ice-tea",
+    "name": "Iced Tea",
+    "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",
+    "description": "Refreshing classic iced tea for the drivers, pregnants and sober folks",
+    "style": "Alcohol Free",
+    "image": "teabag.png",
+    "glassware": "Highball",
+    "glassware_image": "highball.png",
+    "vegan_option": false
+  },
+  {
+    "id": "coca-cola",
+    "name": "Coca Cola",
+    "ingredients": "Coca Cola · Ice · Lemon Slices",
+    "description": "Nothing beats a glass of sizzling ice cold coke with lemon",
+    "style": "Alcohol Free",
+    "image": "cola.png",
+    "glassware": "Highball",
+    "glassware_image": "highball.png",
+    "vegan_option": false
   }
 ]

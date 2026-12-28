@@ -23,4 +23,7 @@ body{background-image:linear-gradient(rgba(248,246,239,.9),rgba(248,246,239,.9))
 .landing-hero:after {
   background: none;
 }
+.entrance-card{padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none}.slide-label{font-size:10px;letter-spacing:1.1px}.entrance-card .slide-label{padding-left:28px}
+.slide-handle{color:#fff}
+.slide-handle span{display:block;line-height:1;transform:translateY(-2px)}
 .landing-photo{background-size:auto 100%;background-position:50% center;animation:bar-pan 55s linear infinite}@keyframes bar-pan{0%{background-position:50% center}25%{background-position:100% center}75%{background-position:0% center}100%{background-position:50% center}}@media(prefers-reduced-motion:reduce){.landing-photo{animation:none;background-position:center}}

@@ -16,7 +16,7 @@ app.secret_key = "a89944d0fda639df22ba83332279a7cf5545d1aa658139d3bf27e3aff923af
 app.config["PARTY_CODE"] = "guest"
 app.config["HOST_CODE"] = "host"
 
-MENU_FIELDS = ("id", "name", "ingredients", "description", "style", "image", "glassware", "glassware_image")
+MENU_FIELDS = ("id", "name", "ingredients", "description", "style", "image", "glassware", "glassware_image", "category")
 
 
 def load_menu():
@@ -33,15 +33,16 @@ def load_menu():
             raise RuntimeError(f"Drink #{index} in {MENU_FILE.name} needs non-empty text fields: {', '.join(MENU_FIELDS)}.")
         if not isinstance(drink.get("vegan_option"), bool):
             raise RuntimeError(f"Drink #{index} in {MENU_FILE.name} needs a true/false vegan_option field.")
+        if drink["category"].strip() not in {"Alcoholic", "Non-Alcoholic"}:
+            raise RuntimeError(f"Drink #{index} in {MENU_FILE.name} needs category 'Alcoholic' or 'Non-Alcoholic'.")
         drink_id = drink["id"].strip()
         if drink_id in seen_ids:
             raise RuntimeError(f"Duplicate drink id '{drink_id}' in {MENU_FILE.name}.")
         seen_ids.add(drink_id)
         menu.append(
             tuple(drink[key].strip() for key in MENU_FIELDS[:5])
-            + ("", int(drink["vegan_option"]), index - 1)
-            + tuple(drink[key].strip() for key in MENU_FIELDS[6:])
-            + (drink["image"].strip(),)
+            + ("", int(drink["vegan_option"]), index - 1, drink["glassware"].strip(),
+               drink["glassware_image"].strip(), drink["image"].strip(), drink["category"].strip())
         )
     return menu
 
@@ -55,6 +56,15 @@ def load_recipes():
     if not isinstance(data, dict):
         raise RuntimeError(f"{recipes_file.name} must contain a JSON object keyed by drink id.")
     return data
+
+
+def group_menu_sections(cocktails):
+    categories = ("Alcoholic", "Non-Alcoholic")
+    return [
+        (category, [drink for drink in cocktails if drink["category"] == category])
+        for category in categories
+        if any(drink["category"] == category for drink in cocktails)
+    ]
 
 
 def get_db():
@@ -91,7 +101,8 @@ def init_db():
             description TEXT NOT NULL, style TEXT NOT NULL, emoji TEXT NOT NULL,
             available INTEGER NOT NULL DEFAULT 1, vegan_option INTEGER NOT NULL DEFAULT 0,
             position INTEGER NOT NULL DEFAULT 0, glassware TEXT NOT NULL DEFAULT '',
-            glassware_image TEXT NOT NULL DEFAULT '', image TEXT NOT NULL DEFAULT ''
+            glassware_image TEXT NOT NULL DEFAULT '', image TEXT NOT NULL DEFAULT '',
+            category TEXT NOT NULL DEFAULT 'Alcoholic'
         );
         CREATE TABLE IF NOT EXISTS orders (
             id INTEGER PRIMARY KEY AUTOINCREMENT, guest TEXT NOT NULL,
@@ -125,6 +136,8 @@ def init_db():
         db.execute("ALTER TABLE cocktails ADD COLUMN glassware_image TEXT NOT NULL DEFAULT ''")
     if "image" not in cocktail_columns:
         db.execute("ALTER TABLE cocktails ADD COLUMN image TEXT NOT NULL DEFAULT ''")
+    if "category" not in cocktail_columns:
+        db.execute("ALTER TABLE cocktails ADD COLUMN category TEXT NOT NULL DEFAULT 'Alcoholic'")
     item_columns = {row[1] for row in db.execute("PRAGMA table_info(order_items)")}
     if "vegan_option" not in item_columns:
         db.execute("ALTER TABLE order_items ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
@@ -146,12 +159,12 @@ def init_db():
     else:
         db.execute("DELETE FROM cocktails")
     db.executemany("""
-        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position,glassware,glassware_image,image) VALUES(?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position,glassware,glassware_image,image,category) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name, ingredients=excluded.ingredients,
           description=excluded.description, style=excluded.style, emoji=excluded.emoji,
           vegan_option=excluded.vegan_option, position=excluded.position,
           glassware=excluded.glassware, glassware_image=excluded.glassware_image,
-          image=excluded.image
+          image=excluded.image, category=excluded.category
     """, menu)
     db.commit()
 
@@ -238,7 +251,7 @@ def menu():
         existing_order = db.execute("SELECT * FROM orders WHERE round_id=? AND lower(guest)=lower(?) ORDER BY id LIMIT 1", (round_row["id"], session["guest"])).fetchone()
         if existing_order:
             existing_order_items = db.execute("SELECT * FROM order_items WHERE order_id=? ORDER BY id", (existing_order["id"],)).fetchall()
-    return render_template("menu.html", cocktails=cocktails, round=round_row, existing_order=existing_order, existing_order_items=existing_order_items, event=event)
+    return render_template("menu.html", cocktails=cocktails, cocktail_sections=group_menu_sections(cocktails), round=round_row, existing_order=existing_order, existing_order_items=existing_order_items, event=event)
 
 
 @app.post("/order")
@@ -294,7 +307,7 @@ def edit_order(order_id):
         cocktail = db.execute("SELECT * FROM cocktails WHERE id=? AND available=1", (request.form.get("cocktail_id", ""),)).fetchone()
         if not cocktail:
             flash("Choose one available drink.", "error")
-            return render_template("edit_order.html", order=order, cocktails=cocktails, current_item=current_item)
+            return render_template("edit_order.html", order=order, cocktails=cocktails, cocktail_sections=group_menu_sections(cocktails), current_item=current_item)
         vegan_option = int(bool(cocktail["vegan_option"]) and request.form.get(f"vegan_{cocktail['id']}") == "1")
         cursor = db.execute("UPDATE orders SET note=? WHERE id=? AND status='New'", (request.form.get("note", "").strip()[:240], order_id))
         if cursor.rowcount != 1:
@@ -306,7 +319,7 @@ def edit_order(order_id):
         db.commit()
         flash("Your order was updated.", "success")
         return redirect(url_for("order_confirmation", order_id=order_id))
-    return render_template("edit_order.html", order=order, cocktails=cocktails, current_item=current_item)
+    return render_template("edit_order.html", order=order, cocktails=cocktails, cocktail_sections=group_menu_sections(cocktails), current_item=current_item)
 
 
 @app.get("/my-orders")

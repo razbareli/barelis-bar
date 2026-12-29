@@ -2,8 +2,8 @@
   {
     "id": "raz-daiquiri",
     "name": "Raz’s Daiquiri",
-    "ingredients": "White rum · Aged dark rum · Fresh passionfruit pulp and juice · Squeezed lemon · Honey (maple in vegan version)",
-    "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip",
+    "ingredients": "White rum · Aged dark rum · Fresh passionfruit · Squeezed lemon · Honey (maple in vegan version)",
+    "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip. Best cocktail you'd ever have.",
     "style": "Sweet & Sour",
     "image": "passionfruit.png",
     "glassware": "Coupe",
@@ -103,7 +103,7 @@
     "name": "Iced Tea",
     "ingredients": "Cold brewed earl grey tea · Ice · Simple Syrup · Lemon Slices · Mint leaves",
     "description": "Refreshing classic iced tea for the drivers, pregnants and sober folks",
-    "style": "Alcohol Free",
+    "style": "Cold Drink",
     "image": "teabag.png",
     "glassware": "Highball",
     "glassware_image": "highball.png",
@@ -114,10 +114,32 @@
     "name": "Coca Cola",
     "ingredients": "Coca Cola · Ice · Lemon Slices",
     "description": "Nothing beats a glass of sizzling ice cold coke with lemon",
-    "style": "Alcohol Free",
+    "style": "Cold Drink",
     "image": "cola.png",
     "glassware": "Highball",
     "glassware_image": "highball.png",
+    "vegan_option": false
+  },
+  {
+    "id": "tea",
+    "name": "Hot Tea",
+    "ingredients": "Tea, prepared to your preference",
+    "description": "Choose Earl Grey or verbena. Write your choice and any preferences in the note to the bartender below.",
+    "style": "Hot drink",
+    "image": "teabag.png",
+    "glassware": "Tea cup",
+    "glassware_image": "tea.png",
+    "vegan_option": false
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "ingredients": "Coffee, prepared to your preference",
+    "description": "We have ALL kinds for coffee. Write your choice and any preferences in the note to the bartender below.",
+    "style": "Hot drink",
+    "image": "coffee_beans.png",
+    "glassware": "Coffee cup",
+    "glassware_image": "coffee.png",
     "vegan_option": false
   }
 ]

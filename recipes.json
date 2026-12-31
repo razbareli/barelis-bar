@@ -1,8 +1,8 @@
 {
   "raz-daiquiri": {
     "ingredients": [
-      "1P White Rum",
-      "1P Dark Rum",
+      "0.5P White Rum",
+      "0.5P Dark Rum",
       "1P Passionfruit Juice",
       "0.5P Passionfruit Pulp",
       "0.5P Lemon Juice",
@@ -16,11 +16,10 @@
   },
   "pornstar-martini": {
     "ingredients": [
-      "50ml Vodka",
+      "40ml Vodka",
       "10ml Passoã",
-      "50ml Passionfruit Purée",
       "50ml Pineapple Juice",
-      "30ml Vanilla Syrup",
+      "10ml Vanilla Syrup",
       "20ml Fresh Lemon Juice"
     ],
     "preparation": [
@@ -32,8 +31,8 @@
   "hugo-spritz": {
     "ingredients": [
       "60ml Prosecco",
-      "30ml Soda Water",
-      "20ml Elderflower Syrup",
+      "60ml Soda Water",
+      "40ml Elderflower liquer",
       "Fresh Mint Leaves",
       "Lime Slices",
       "Ice"
@@ -66,8 +65,7 @@
       "0.5P Fresh Lemon Juice",
       "0.5P Dry Vermouth",
       "0.5P Raspberry Syrup",
-      "Egg White",
-      "Optional: 1P Raspberry or Mixed-Berry Juice"
+      "Egg White"
     ],
     "preparation": [
       "Dry Shake all ingredients first, then shake again with ice",

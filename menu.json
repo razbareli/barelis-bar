@@ -2,6 +2,7 @@
   {
     "id": "raz-daiquiri",
     "category": "Alcoholic",
+    "abv": 11,
     "name": "Raz’s Daiquiri",
     "ingredients": "White rum · Aged dark rum · Fresh passionfruit · Squeezed lemon · Honey (maple in vegan version)",
     "description": "Raz’s own signature creation: A tropical, tangy daiquiri-style sip. Best cocktail you'd ever have.",
@@ -14,20 +15,22 @@
   {
     "id": "pornstar-martini",
     "category": "Alcoholic",
+    "abv": 14,
     "name": "Pornstar Martini",
-    "ingredients": "Vodka · Fresh Passionfruit · Passoã · Pineapple juice · Vanilla paste · Squeezed lemon",
-    "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish.",
+    "ingredients": "Vodka · Fresh Pineapple · Passoã · Vanilla paste · Squeezed lemon",
+    "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish. Served with a shot of prosecco",
     "style": "Sweet",
     "image": "vanilla.png",
-    "glassware": "Martini",
-    "glassware_image": "martini.png",
+    "glassware": "Coupe",
+    "glassware_image": "coup.png",
     "vegan_option": false
   },
   {
     "id": "hugo-spritz",
     "category": "Alcoholic",
+    "abv": 7,
     "name": "Hugo Spritz",
-    "ingredients": "Prosecco  · Elderflower liquer · Sparkling water · Fresh mint · Lemon slices",
+    "ingredients": "Prosecco  · Elderflower liqueur · Sparkling water · Fresh mint · Lemon slices",
     "description": "Floral, bubbly, dominant by garden-fresh—delicate elderflower, and refreshingly light.",
     "style": "Herby & Sparkling",
     "image": "herbs.png",
@@ -38,6 +41,7 @@
   {
     "id": "berry-party",
     "category": "Alcoholic",
+    "abv": 12,
     "name": "Berry Party",
     "ingredients": "Acai-Blueberry Vodka · Gin · Dry vermouth · Fresh raspberry syrup · Cranberry juice · Squeezed lemon · Honey (maple in vegan version)",
     "description": "A vibrant, ruby-red pour bursting with wild berries, botanical gin, and tart cranberry, tied together with a zesty lemon finish.",
@@ -50,6 +54,7 @@
   {
     "id": "clover-club",
     "category": "Alcoholic",
+    "abv": 19,
     "name": "Clover Club",
     "ingredients": "Gin · Dry vermouth · Fresh raspberry syrup · Squeezed lemon · Egg white",
     "description": "A timeless 1890s classic—crisp botanical gin and dry vermouth balanced by tart lemon, fresh raspberry, and a thick, velvety foam.",
@@ -62,6 +67,7 @@
   {
   "id": "velvet-espresso",
     "category": "Alcoholic",
+    "abv": 13,
   "name": "Velvet Espresso",
   "ingredients": "Vodka · Fresh Espresso · Heavy Cream · Simple Syrup · Vanilla · Sea Salt",
   "description": "A silky, indulgent espresso cocktail with rich coffee, velvety cream, and a delicate vanilla sweetness (Not vegan, with no vegan option).",
@@ -74,6 +80,7 @@
   {
   "id": "margarita",
     "category": "Alcoholic",
+    "abv": 27,
   "name": "Margarita",
   "ingredients": "Tequila · Fresh Lime Juice · Triple Sec · Agave Syrup · Salt Rim",
   "description": "Zesty and crisp classic cocktail with the perfect balance of citrus and agave",
@@ -86,6 +93,7 @@
   {
   "id": "orange-party",
     "category": "Alcoholic",
+    "abv": 11,
   "name": "Orange Party",
   "ingredients": "Gin · Aperol · Fresh Orange Juice · Fresh Lemon Juice · Club Soda · Rosemary",
   "description": "Bright, juicy, and gently bittersweet highball lifted by fresh citrus and aromatic rosemary",
@@ -98,6 +106,7 @@
   {
   "id": "eastside",
     "category": "Alcoholic",
+    "abv": 15,
   "name": "Eastside",
   "ingredients": "Gin · Fresh Lime Juice · Simple Syrup · Fresh Cucumber · Mint Leaves · Club Soda",
   "description": "Another classic. Crisp and refreshing gin highball with fresh cucumber, fragrant mint, zesty lime, and a sparkling finish.",

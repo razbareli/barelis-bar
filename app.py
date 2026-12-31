@@ -17,6 +17,17 @@ app.config["PARTY_CODE"] = "guest"
 app.config["HOST_CODE"] = "host"
 
 MENU_FIELDS = ("id", "name", "ingredients", "description", "style", "image", "glassware", "glassware_image", "category")
+ORDER_CONFIRMATION_MESSAGES = (
+    "Lovely choice,", "Excellent pick,", "Great taste,", "Nice one,", "Good call,",
+    "That sounds delicious,", "Smooth choice,", "Well chosen,", "Your taste is showing,",
+    "You picked a good one,", "Tonight just got better,", "That’s a bar favorite,",
+    "Ready for a good sip,", "One excellent drink coming up,", "Wonderful pick,",
+    "Couldn’t go wrong with that,", "That’s a crowd pleaser,", "Fantastic choice,",
+    "Treat yourself,", "Here’s to good taste,", "Lovely pick,", "Cheers to you,",
+    "Something special is on its way,", "A little moment of joy,", "Good things are pouring,",
+    "Well played,", "Your evening’s looking up,", "That one’s worth the wait,",
+    "Something lovely is coming,", "You know what you like,"
+)
 
 
 def load_menu():
@@ -42,7 +53,8 @@ def load_menu():
         menu.append(
             tuple(drink[key].strip() for key in MENU_FIELDS[:5])
             + ("", int(drink["vegan_option"]), index - 1, drink["glassware"].strip(),
-               drink["glassware_image"].strip(), drink["image"].strip(), drink["category"].strip())
+               drink["glassware_image"].strip(), drink["image"].strip(), drink["category"].strip(),
+               drink.get("abv"))
         )
     return menu
 
@@ -102,7 +114,7 @@ def init_db():
             available INTEGER NOT NULL DEFAULT 1, vegan_option INTEGER NOT NULL DEFAULT 0,
             position INTEGER NOT NULL DEFAULT 0, glassware TEXT NOT NULL DEFAULT '',
             glassware_image TEXT NOT NULL DEFAULT '', image TEXT NOT NULL DEFAULT '',
-            category TEXT NOT NULL DEFAULT 'Alcoholic'
+            category TEXT NOT NULL DEFAULT 'Alcoholic', alcohol_percent REAL
         );
         CREATE TABLE IF NOT EXISTS orders (
             id INTEGER PRIMARY KEY AUTOINCREMENT, guest TEXT NOT NULL,
@@ -138,6 +150,8 @@ def init_db():
         db.execute("ALTER TABLE cocktails ADD COLUMN image TEXT NOT NULL DEFAULT ''")
     if "category" not in cocktail_columns:
         db.execute("ALTER TABLE cocktails ADD COLUMN category TEXT NOT NULL DEFAULT 'Alcoholic'")
+    if "alcohol_percent" not in cocktail_columns:
+        db.execute("ALTER TABLE cocktails ADD COLUMN alcohol_percent REAL")
     item_columns = {row[1] for row in db.execute("PRAGMA table_info(order_items)")}
     if "vegan_option" not in item_columns:
         db.execute("ALTER TABLE order_items ADD COLUMN vegan_option INTEGER NOT NULL DEFAULT 0")
@@ -159,12 +173,12 @@ def init_db():
     else:
         db.execute("DELETE FROM cocktails")
     db.executemany("""
-        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position,glassware,glassware_image,image,category) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+        INSERT INTO cocktails(id,name,ingredients,description,style,emoji,vegan_option,position,glassware,glassware_image,image,category,alcohol_percent) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name, ingredients=excluded.ingredients,
           description=excluded.description, style=excluded.style, emoji=excluded.emoji,
           vegan_option=excluded.vegan_option, position=excluded.position,
           glassware=excluded.glassware, glassware_image=excluded.glassware_image,
-          image=excluded.image, category=excluded.category
+          image=excluded.image, category=excluded.category, alcohol_percent=excluded.alcohol_percent
     """, menu)
     db.commit()
 
@@ -288,7 +302,7 @@ def order_confirmation(order_id):
         abort(404)
     items = db.execute("SELECT * FROM order_items WHERE order_id=?", (order_id,)).fetchall()
     round_row = db.execute("SELECT name FROM rounds WHERE id=?", (order["round_id"],)).fetchone() if order["round_id"] else None
-    return render_template("confirmation.html", order=order, items=items, round_name=round_row["name"] if round_row else "Past order")
+    return render_template("confirmation.html", order=order, items=items, round_name=round_row["name"] if round_row else "Past order", confirmation_message=secrets.choice(ORDER_CONFIRMATION_MESSAGES))
 
 
 @app.route("/order/<int:order_id>/edit", methods=["GET", "POST"])

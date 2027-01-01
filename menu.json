@@ -18,7 +18,7 @@
     "abv": 14,
     "name": "Pornstar Martini",
     "ingredients": "Vodka · Fresh Pineapple · Passoã · Vanilla paste · Squeezed lemon",
-    "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish. Served with a shot of prosecco",
+    "description": "Velvety vanilla and punchy passionfruit layered with sweet pineapple and a crisp citrus finish. Served with a shot of prosecco.",
     "style": "Sweet",
     "image": "vanilla.png",
     "glassware": "Coupe",
@@ -41,7 +41,7 @@
   {
     "id": "the-forest",
     "category": "Alcoholic",
-    "abv": 15,
+    "abv": 13,
     "name": "The Forest",
     "ingredients": "Açaí-blueberry vodka · Pink Lemonade · Fresh lemon juice · Triple Sec",
     "description": "Bright, citrusy and smooth, with juicy blueberry notes balanced by fresh lemon and a touch of orange.",

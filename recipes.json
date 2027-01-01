@@ -1,12 +1,12 @@
 {
   "raz-daiquiri": {
     "ingredients": [
-      "0.5P White Rum",
-      "0.5P Dark Rum",
-      "1P Passionfruit Juice",
-      "0.5P Passionfruit Pulp",
-      "0.5P Lemon Juice",
-      "0.5P Honey Syrup"
+      "25ml White Rum",
+      "25ml Dark Rum",
+      "50ml Passionfruit Juice",
+      "25ml Passionfruit Pulp",
+      "25ml Lemon Juice",
+      "25ml Honey Syrup"
     ],
     "preparation": [
       "Shake all ingredients with ice",
@@ -30,9 +30,9 @@
   },
   "hugo-spritz": {
     "ingredients": [
-      "60ml Prosecco",
-      "60ml Soda Water",
-      "40ml Elderflower liquer",
+      "90ml Prosecco",
+      "30ml Soda Water",
+      "60ml Elderflower Liqueur",
       "Fresh Mint Leaves",
       "Lime Slices",
       "Ice"
@@ -40,31 +40,31 @@
     "preparation": [
       "Fill a large wine glass with ice",
       "Add mint leaves and lime slices",
-      "Pour in elderflower syrup and Prosecco",
+      "Pour in elderflower liqueur and Prosecco",
       "Top with soda water and stir gently"
     ]
   },
-  "berry-party": {
+  "the-forest": {
     "ingredients": [
-      "25ml Gin",
-      "25ml Van Gogh Açai",
-      "15ml Honey Syrup",
+      "45ml Açaí-Blueberry Vodka",
       "25ml Fresh Lemon Juice",
-      "25ml Dry Vermouth",
-      "75ml Cranberry Juice"
+      "15ml Simple Syrup",
+      "10ml Triple Sec",
+      "30ml Pink Lemonade"
     ],
     "preparation": [
-      "Shake all ingredients with ice",
-      "Strain into an ice-filled highball glass",
-      "Garnish with fresh berries or lemon"
+      "Add everything to a shaker with ice.",
+      "Shake hard for 12–15 seconds.",
+      "Strain into a highball with ice. Top with pink lemonade",
+      "Optional: sugar rim or a thin lemon twist."
     ]
   },
   "clover-club": {
     "ingredients": [
-      "1.5P Gin",
-      "0.5P Fresh Lemon Juice",
-      "0.5P Dry Vermouth",
-      "0.5P Raspberry Syrup",
+      "45ml Gin",
+      "15ml Fresh Lemon Juice",
+      "15ml Dry Vermouth",
+      "15ml Raspberry Syrup",
       "Egg White"
     ],
     "preparation": [
@@ -118,22 +118,25 @@
       "25ml Triple Sec",
       "25ml Fresh Lime Juice",
       "10ml Agave Syrup",
+      "Fresh Chilli",
       "Salt for Rim",
       "Ice"
     ],
     "preparation": [
-      "Run a lime wedge around half the rim of a coupe glass",
-      "Dip the rim in salt",
-      "Shake tequila, triple sec, lime juice and agave syrup with ice",
-      "Double strain into the prepared glass"
+      "Add chilli and agave syrup to a shaker.",
+      "Gently muddle the chilli.",
+      "Add remaining ingredients and ice.",
+      "Shake for 12–15 seconds.",
+      "Double strain into a chilled coupe.",
+      "Optional: half salt rim and a small chilli garnish."
     ]
   },
   "orange-party": {
     "ingredients": [
-      "1P Fresh Lemon Juice",
-      "2P Gin",
-      "2P Aperol",
-      "4P Orange Juice",
+      "15ml Fresh Lemon Juice",
+      "40ml Gin",
+      "25ml Aperol",
+      "50ml Orange Juice",
       "Fresh Rosemary",
       "Orange Peel",
       "Ice"
@@ -147,12 +150,12 @@
   },
   "eastside": {
     "ingredients": [
-      "2P Gin",
-      "1P Fresh Lime Juice",
-      "0.75P Simple Syrup",
+      "50ml Gin",
+      "25ml Fresh Lime Juice",
+      "20ml Simple Syrup",
       "Fresh Cucumber (5 slices)",
       "Fresh Mint (6 leaves)",
-      "1.5P Club Soda",
+      "40ml Club Soda",
       "Ice"
     ],
     "preparation": [
@@ -163,5 +166,36 @@
       "Top with club soda and stir gently",
       "Garnish with a cucumber ribbon and fresh mint sprig"
     ]
+  },
+  "cosmopolitan": {
+    "ingredients": [
+      "40ml Vodka",
+      "15ml Triple Sec",
+      "30ml Cranberry Juice",
+      "15ml Fresh Lime Juice"
+        ],
+    "preparation": [
+      "Shake all ingredients with ice",
+      "Double strain into a chilled coupe glass",
+      "Garnish with an orange twist"
+      ]
+  },
+  "whiskey-on-the-rock": {
+    "ingredients": [
+      "50ml Whiskey",
+      "One large ice cube"
+    ],
+    "preparation": [
+      "Place one large ice cube in a whiskey glass",
+      "Pour the whiskey over the ice"
+    ]
+  },
+  "red-wine": {
+    "ingredients": ["150ml Red Wine"],
+    "preparation": ["Pour 150ml into a wine glass", "Serve"]
+  },
+  "sparkling-wine": {
+    "ingredients": ["150ml Sparkling Wine"],
+    "preparation": ["Pour 150ml into a chilled wine glass", "Serve immediately"]
   }
 }
